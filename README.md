@@ -14,7 +14,7 @@ $$\text{Subnet Mask (Oktet Terakhir)} = 256 - 2^n$$
 
 ---
 
-### 2.2 Tabel Rute Subnet A1 s.d. A25
+### Tabel Rute Subnet A1 s.d. A25
 
 | Subnet | Jalur Rute Topologi | Host Riil + Router | Total IP (+2) | Pangkat Terdekat ($2^n$) | Prefix Terpilih | Netmask Desimal |
 | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -49,7 +49,7 @@ $$\text{Subnet Mask (Oktet Terakhir)} = 256 - 2^n$$
 
 ## 3. Perhitungan Metode CIDR (GNS3)
 
-### 3.1 Cara Menghitung Pohon Penggabungan (Bottom-Up)
+### Cara Menghitung Pohon Penggabungan (Bottom-Up)
 
 Pohon CIDR dibangun secara bertahap dari daun ke akar:
 1. Pasangkan dua subnet yang berdekatan atau memiliki relasi topologi.
@@ -67,7 +67,7 @@ Pohon CIDR dibangun secara bertahap dari daun ke akar:
 
 ---
 
-### 3.2 Tabel Hasil Penggabungan CIDR 
+### Tabel Hasil Penggabungan CIDR 
 
 #### 🔹 Tahap I 
 | Subnet Hasil | Gabungan 1 | Prefix 1 | Gabungan 2 | Prefix 2 | Netmask Akhir |
@@ -115,7 +115,7 @@ Pohon CIDR dibangun secara bertahap dari daun ke akar:
 
 ---
 
-### 3.3 Cara Membagi Alamat IP CIDR (Top-Down)
+### Cara Menghitung Alamat IP CIDR (Top-Down)
 
 Dari Root `192.221.0.0/19`, blok IP dibagi ke bawah:
 1. **Akar `192.221.0.0/19`** dipecah menjadi dua blok `/20`:
@@ -129,7 +129,7 @@ Dari Root `192.221.0.0/19`, blok IP dibagi ke bawah:
 
 ---
 
-### 3.4 Tabel Lengkap Pembagian IP CIDR
+### Tabel Pembagian IP CIDR
 
 | Subnet | Network ID | Netmask | Broadcast | Range IP Usable | Gateway (Router) |
 | :---: | :--- | :--- | :--- | :--- | :--- |
@@ -174,7 +174,7 @@ Dari Root `192.221.0.0/19`, blok IP dibagi ke bawah:
 
 ---
 
-### 5.2 Pengaturan Jumlah Adapter Router di GNS3
+### Pengaturan Jumlah Adapter Router di GNS3
 
 Sebelum menyambungkan kabel, ubah jumlah port adapter router (Klik kanan router saat Stop $\rightarrow$ **Configure** $\rightarrow$ tab **Network** $\rightarrow$ ubah **Adapters**):
 * **Cyberia**: 3 adapters (`eth0` NAT, `eth1` Wired, `eth2` Switch1)
@@ -391,7 +391,7 @@ ip route add default via 192.221.23.61
 
 ---
 
-### 5.4 Script Konfigurasi 25 Host
+### Script Konfigurasi 25 Host
 
 Setiap host cukup memiliki antarmuka `eth0` yang diarahkan ke IP gateway router di subnetnya:
 
