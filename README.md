@@ -1,5 +1,11 @@
 # Laporan Resmi Praktikum Modul 4 Komunikasi Data & Jaringan Komputer 2026
 
+## Gambaran Topologi di GNS3
+
+![Gambaran Topologi di GNS3](img/topologi_gns3.png)
+
+---
+
 ### Rumus Kebutuhan IP Riil (+ Router & +2)
 Sesuai Peraturan Praktikum Modul 4 Poin 8:
 $$\text{Kebutuhan Subnet} = \text{Jumlah Host Riil} + \text{Jumlah Interface Router pada Subnet Tersebut}$$
