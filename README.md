@@ -1,9 +1,6 @@
 # Laporan Resmi Praktikum Modul 4 Komunikasi Data & Jaringan Komputer 2026
-### Serial Experiments Lain Layer:04 – The Wired Expansion
 
-## 2. Langkah Perhitungan Subnetting (Tabel Rute A1 - A25)
-
-### 2.1 Rumus Kebutuhan IP Riil (+ Router & +2)
+### Rumus Kebutuhan IP Riil (+ Router & +2)
 Sesuai Peraturan Praktikum Modul 4 Poin 8:
 $$\text{Kebutuhan Subnet} = \text{Jumlah Host Riil} + \text{Jumlah Interface Router pada Subnet Tersebut}$$
 
