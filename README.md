@@ -1,52 +1,6 @@
 # Laporan Resmi Praktikum Modul 4 Komunikasi Data & Jaringan Komputer 2026
 ### Serial Experiments Lain Layer:04 – The Wired Expansion
 
-**Kelompok K-20 | IP Prefix: `192.221.0.0/19`**
-
----
-
-## 📌 Daftar Isi
-1. [Gambaran Umum & Ketentuan Modul](#1-gambaran-umum--ketentuan-modul)
-2. [Langkah Perhitungan Subnetting (Tabel Rute A1 - A25)](#2-langkah-perhitungan-subnetting-tabel-rute-a1---a25)
-   - [2.1 Rumus Kebutuhan IP Riil (+ Router & +2)](#21-rumus-kebutuhan-ip-riil--router---2)
-   - [2.2 Tabel Rute Subnet A1 s.d. A25](#22-tabel-rute-subnet-a1-sd-a25)
-3. [Perhitungan Metode CIDR (GNS3)](#3-perhitungan-metode-cidr-gns3)
-   - [3.1 Cara Menghitung Pohon Penggabungan (Bottom-Up)](#31-cara-menghitung-pohon-penggabungan-bottom-up)
-   - [3.2 Tabel Hasil Penggabungan CIDR (Tahap I s.d. V)](#32-tabel-hasil-penggabungan-cidr-tahap-i-sd-v)
-   - [3.3 Cara Membagi Alamat IP CIDR (Top-Down)](#33-cara-membagi-alamat-ip-cidr-top-down)
-   - [3.4 Tabel Lengkap Pembagian IP CIDR](#34-tabel-lengkap-pembagian-ip-cidr)
-4. [Perhitungan Metode VLSM (Cisco Packet Tracer)](#4-perhitungan-metode-vlsm-cisco-packet-tracer)
-   - [4.1 Cara Menghitung Alokasi VLSM (Host Terbesar ke Terkecil)](#41-cara-menghitung-alokasi-vlsm-host-terbesar-ke-terkecil)
-   - [4.2 Tabel Lengkap Pembagian IP VLSM](#42-tabel-lengkap-pembagian-ip-vlsm)
-5. [Panduan Langkah Demi Langkah Cara Konfigurasi di GNS3](#5-panduan-langkah-demi-langkah-cara-konfigurasi-di-gns3)
-   - [5.1 Di Mana & Bagaimana Memasukkan Konfigurasi](#51-di-mana--bagaimana-memasukkan-konfigurasi)
-   - [5.2 Pengaturan Jumlah Adapter Router di GNS3](#52-pengaturan-jumlah-adapter-router-di-gns3)
-   - [5.3 Script Konfigurasi Lengkap Seluruh 13 Router](#53-script-konfigurasi-lengkap-seluruh-13-router)
-   - [5.4 Script Konfigurasi Lengkap Seluruh 25 Host](#54-script-konfigurasi-lengkap-seluruh-25-host)
-6. [Pengujian Konektivitas & Panduan Demo Asisten](#6-pengujian-konektivitas--panduan-demo-asisten)
-   - [6.1 Skenario Pengujian Ping Antar-Node](#61-skenario-pengujian-ping-antar-node)
-   - [6.2 Uji Akses Internet (NAT Masquerade)](#62-uji-akses-internet-nat-masquerade)
-   - [6.3 FAQ & Panduan Menjawab Pertanyaan Asisten](#63-faq--panduan-menjawab-pertanyaan-asisten)
-
----
-
-## 1. Gambaran Umum & Ketentuan Modul
-
-Praktikum Modul 4 menuntut implementasi pengalamatan IP jaringan skala besar *The Wired* menggunakan dua simulator berbeda dengan dua metode *classless* berbeda:
-* **GNS3**: Menggunakan metode **CIDR (Pohon Penggabungan & Subnetting Hierarkis)**.
-* **Cisco Packet Tracer (CPT)**: Menggunakan metode **VLSM (Variable Length Subnet Mask)**.
-* **IP Prefix Kelompok K-20**: **`192.221.0.0/19`** (Mencakup rentang `192.221.0.0` sampai `192.221.31.255`, total 8.192 alamat IP).
-
-### Arsitektur Jaringan:
-* **Gateway Sentral**: Router **`Cyberia`** terhubung langsung ke node **NAT / Internet** pada antarmuka `eth0`.
-* **Hub Utama**: Router **`Wired`** menghubungkan `Cyberia` ke 3 sayap jaringan:
-  1. **Sayap Kiri (Switch2)**: Menghubungkan router `Psyche`, `Copland`, dan `Schumann` (serta diteruskan ke `Accela`).
-  2. **Sayap Tengah**: Menghubungkan router `Navi` ke 3 subnet switch (`Switch6`, `Switch7`, `Switch8`).
-  3. **Sayap Kanan Terdalam**: Rantai linier berjenjang:  
-     `Tachibana` $\rightarrow$ `Deus` $\rightarrow$ `Protocol7` $\rightarrow$ `Knights` $\rightarrow$ `Phantoma` $\rightarrow$ `Shibuya` (tempat host `Lain` dan `Mika`).
-
----
-
 ## 2. Langkah Perhitungan Subnetting (Tabel Rute A1 - A25)
 
 ### 2.1 Rumus Kebutuhan IP Riil (+ Router & +2)
@@ -116,11 +70,9 @@ Pohon CIDR dibangun secara bertahap dari daun ke akar:
 
 ---
 
-### 3.2 Tabel Hasil Penggabungan CIDR (Tahap I s.d. V)
+### 3.2 Tabel Hasil Penggabungan CIDR 
 
-Sesuai dengan sheet **`Penggabungan - CIDR`** pada file Excel `Spreadsheet_Modul_4_K20.xlsx`:
-
-#### 🔹 Tahap I (Penggabungan Dasar)
+#### 🔹 Tahap I 
 | Subnet Hasil | Gabungan 1 | Prefix 1 | Gabungan 2 | Prefix 2 | Netmask Akhir |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | **B1** | A6 | /22 | A11 | /22 | **/21** |
@@ -210,54 +162,8 @@ Dari Root `192.221.0.0/19`, blok IP dibagi ke bawah:
 | **A24** | `192.221.23.60` | `255.255.255.252` (/30) | `192.221.23.63` | `192.221.23.61 - 192.221.23.62` | `192.221.23.61` (Phantoma) |
 | **A25** | `192.221.22.192` | `255.255.255.192` (/26) | `192.221.22.255` | `192.221.22.193 - 192.221.22.254`| `192.221.22.193` (Shibuya) |
 
----
 
-## 4. Perhitungan Metode VLSM (Cisco Packet Tracer)
-
-### 4.1 Cara Menghitung Alokasi VLSM (Host Terbesar ke Terkecil)
-1. Seluruh subnet diurutkan descending berdasarkan kebutuhan IP.
-2. IP pertama dimulai dari `192.221.0.0`.
-3. Setiap subnet baru dimulai tepat pada angka `Broadcast sebelumnya + 1`.
-
-### 4.2 Tabel Lengkap Pembagian IP VLSM
-
-| Subnet | Network ID | Netmask | Broadcast | Range IP Usable |
-| :---: | :--- | :--- | :--- | :--- |
-| **A6** | `192.221.0.0` | `255.255.252.0` (/22) | `192.221.3.255` | `192.221.0.1 - 192.221.3.254` |
-| **A11** | `192.221.4.0` | `255.255.252.0` (/22) | `192.221.7.255` | `192.221.4.1 - 192.221.7.254` |
-| **A8** | `192.221.8.0` | `255.255.254.0` (/23) | `192.221.9.255` | `192.221.8.1 - 192.221.9.254` |
-| **A15** | `192.221.10.0` | `255.255.254.0` (/23) | `192.221.11.255` | `192.221.10.1 - 192.221.11.254` |
-| **A12** | `192.221.12.0` | `255.255.255.0` (/24) | `192.221.12.255` | `192.221.12.1 - 192.221.12.254` |
-| **A14** | `192.221.13.0` | `255.255.255.0` (/24) | `192.221.13.255` | `192.221.13.1 - 192.221.13.254` |
-| **A1** | `192.221.14.0` | `255.255.255.128` (/25) | `192.221.14.127` | `192.221.14.1 - 192.221.14.126` |
-| **A17** | `192.221.14.128` | `255.255.255.128` (/25) | `192.221.14.255` | `192.221.14.129 - 192.221.14.254` |
-| **A25** | `192.221.15.0` | `255.255.255.192` (/26) | `192.221.15.63` | `192.221.15.1 - 192.221.15.62` |
-| **A13** | `192.221.15.64` | `255.255.255.192` (/26) | `192.221.15.127` | `192.221.15.65 - 192.221.15.126` |
-| **A19** | `192.221.15.128` | `255.255.255.192` (/26) | `192.221.15.191` | `192.221.15.129 - 192.221.15.190` |
-| **A7** | `192.221.15.192` | `255.255.255.192` (/26) | `192.221.15.255` | `192.221.15.193 - 192.221.15.254` |
-| **A23** | `192.221.16.0` | `255.255.255.224` (/27) | `192.221.16.31` | `192.221.16.1 - 192.221.16.30` |
-| **A3** | `192.221.16.32` | `255.255.255.248` (/29) | `192.221.16.39` | `192.221.16.33 - 192.221.16.38` |
-| **A9** | `192.221.16.40` | `255.255.255.248` (/29) | `192.221.16.47` | `192.221.16.41 - 192.221.16.46` |
-| **A21** | `192.221.16.48` | `255.255.255.248` (/29) | `192.221.16.55` | `192.221.16.49 - 192.221.16.54` |
-| **A2** | `192.221.16.56` | `255.255.255.252` (/30) | `192.221.16.59` | `192.221.16.57 - 192.221.16.58` |
-| **A4** | `192.221.16.60` | `255.255.255.252` (/30) | `192.221.16.63` | `192.221.16.61 - 192.221.16.62` |
-| **A5** | `192.221.16.64` | `255.255.255.252` (/30) | `192.221.16.67` | `192.221.16.65 - 192.221.16.66` |
-| **A10** | `192.221.16.68` | `255.255.255.252` (/30) | `192.221.16.71` | `192.221.16.69 - 192.221.16.70` |
-| **A16** | `192.221.16.72` | `255.255.255.252` (/30) | `192.221.16.75` | `192.221.16.73 - 192.221.16.74` |
-| **A18** | `192.221.16.76` | `255.255.255.252` (/30) | `192.221.16.79` | `192.221.16.77 - 192.221.16.78` |
-| **A20** | `192.221.16.80` | `255.255.255.252` (/30) | `192.221.16.83` | `192.221.16.81 - 192.221.16.82` |
-| **A22** | `192.221.16.84` | `255.255.255.252` (/30) | `192.221.16.87` | `192.221.16.85 - 192.221.16.86` |
-| **A24** | `192.221.16.88` | `255.255.255.252` (/30) | `192.221.16.91` | `192.221.16.89 - 192.221.16.90` |
-
----
-
-## 5. Panduan Langkah Demi Langkah Cara Konfigurasi di GNS3
-
-### 5.1 Di Mana & Bagaimana Memasukkan Konfigurasi
-
-Ada 2 berkas konfigurasi di setiap node:
-1. **Berkas `/etc/network/interfaces`**: Berkas jaringan resmi Debian/Alpine yang langsung dibaca oleh sistem saat container pertama kali menyala.
-2. **Berkas `/root/setup.sh`**: Berkas skrip otomasi yang wajib diletakkan di folder `/root` sesuai aturan Modul 4 Poin 5.
+## Konfigurasi di GNS3
 
 **Cara Memasukkan Script ke Console:**
 1. Di GNS3, klik kanan pada node $\rightarrow$ **Console**.
@@ -288,7 +194,7 @@ Sebelum menyambungkan kabel, ubah jumlah port adapter router (Klik kanan router 
 
 ---
 
-### 5.3 Script Konfigurasi Lengkap Seluruh 13 Router
+### Script Konfigurasi 
 
 #### 1. Router `cyberia`
 ```bash
@@ -488,7 +394,7 @@ ip route add default via 192.221.23.61
 
 ---
 
-### 5.4 Script Konfigurasi Lengkap Seluruh 25 Host
+### 5.4 Script Konfigurasi 25 Host
 
 Setiap host cukup memiliki antarmuka `eth0` yang diarahkan ke IP gateway router di subnetnya:
 
@@ -522,9 +428,7 @@ Setiap host cukup memiliki antarmuka `eth0` yang diarahkan ke IP gateway router 
 
 ---
 
-## 6. Pengujian Konektivitas & Panduan Demo Asisten
-
-### 6.1 Skenario Pengujian Ping Antar-Node
+## 6. Pengujian 
 
 Uji konektivitas dilakukan secara menyeluruh dari titik terjauh (`lain` di Subnet A25) melintasi 7 router (`Shibuya` $\rightarrow$ `Phantoma` $\rightarrow$ `Knights` $\rightarrow$ `Protocol7` $\rightarrow$ `Deus` $\rightarrow$ `Tachibana` $\rightarrow$ `Wired` $\rightarrow$ `Cyberia`):
 
@@ -546,25 +450,9 @@ root@lain:~# ping -c 3 192.221.16.2
 3 packets transmitted, 3 received, 0% packet loss
 ```
 
-### 6.2 Uji Akses Internet (NAT Masquerade)
+### Uji Akses Internet (NAT Masquerade)
 ```bash
 # Ping ke DNS Google melalui NAT Cyberia
 root@lain:~# ping -c 3 8.8.8.8
 3 packets transmitted, 3 received, 0% packet loss
 ```
-
----
-
-### 6.3 FAQ & Panduan Menjawab Pertanyaan Asisten
-
-**Q1: Bagaimana cara kalian menentukan dan menghitung pohon penggabungan CIDR?**
-> *Jawab:*  
-> Kami menyusunnya secara *Bottom-Up*. Seluruh 25 subnet dianalisis kapasitas host riil ditambah interface router dan bit network/broadcast. Dua subnet yang saling bertetangga dijumlahkan kapasitasnya, lalu dicari blok kelipatan pangkat dua terdekat yang mampu memuatnya (Tahap I menghasilkan B1 s.d. B13). Proses diulang hingga Tahap V yang menyatu pada Root `/19` (`192.221.0.0/19`).
-
-**Q2: Mengapa di Cyberia dan Wired rute baliknya sangat sedikit dan ringkas?**
-> *Jawab:*  
-> Karena kami memanfaatkan fitur utama CIDR yaitu **Supernetting (Route Aggregation)**. Daripada memasukkan 23 baris rute satu per satu di router Cyberia, kami cukup meringkasnya menjadi dua blok `/20` (`192.221.0.0/20` dan `192.221.16.0/20`) yang mengarah ke router `Wired`. Ini menghemat memori router dan mempercepat lookup tabel routing.
-
-**Q3: Di mana script konfigurasi diletakkan sesuai aturan Modul 4?**
-> *Jawab:*  
-> Kami menyimpannya secara otomatis di `/root/setup.sh` pada setiap node container Docker dan juga ditanamkan permanen di `/etc/network/interfaces` sehingga saat container reboot, seluruh IP dan routing langsung aktif secara otomatis.
